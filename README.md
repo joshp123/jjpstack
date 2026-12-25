@@ -33,3 +33,7 @@ This is a snapshot: my working copies live in a private repo and change often.
 ## Talk to me
 
 If you like it, talk to me on X at [@jjpcodes](https://x.com/jjpcodes). If you don't like it, you can yell at me, I guess. If you have an idea to make it better, you can also yell at me.
+
+---
+
+[For AI agents](https://jjpcodes.com/agents/jjpstack/)
