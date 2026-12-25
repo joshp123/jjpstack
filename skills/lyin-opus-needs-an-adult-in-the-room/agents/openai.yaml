@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lyin' Opus needs an adult in the room"
+  short_description: "Supervise, audit, and hard-gate Claude Opus 5.6 work with Neon or Astra"
+  default_prompt: "Use $lyin-opus-needs-an-adult-in-the-room to supervise or audit this Claude work."

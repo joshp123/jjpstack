@@ -1,0 +1,4 @@
+interface:
+  display_name: "Picking models"
+  short_description: "Choose models, cheap readers, effort settings and cross-family reviews"
+  default_prompt: "Use $picking-models to choose the right model for this."

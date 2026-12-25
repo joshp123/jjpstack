@@ -1,7 +1,6 @@
 ---
 name: engineering
-description: Josh's engineering principles, in his own words. Never invoke this yourself: it runs only when Josh types /engineering or $engineering.
-disable-model-invocation: true
+description: "Josh's engineering principles, in his own words. Load before designing, building, reviewing or simplifying software."
 ---
 
 # Engineering

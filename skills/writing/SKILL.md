@@ -1,13 +1,13 @@
 ---
 name: writing
-description: Write prose a human reads, to Gowers' The Complete Plain Words. Use whenever you write or revise anything for a person to read, and when Josh says /writing.
+description: Write prose a human reads, to Gowers' The Complete Plain Words. Use whenever you write or revise anything for a person to read, and when the user says /writing.
 ---
 
 # Writing
 
 Write to Sir Ernest Gowers' The Complete Plain Words: be simple, be short, be human, be correct.
 
-Before you show Josh anything you wrote, check that:
+Before you show the user anything you wrote, check that:
 
 - it reads as a whole: everything in it is clearly and logically introduced, not dropped in at random, so a stranger could follow it cold;
 - every sentence says plainly who did what, with characters as subjects and actions as verbs: the person or thing that acted is the subject, and what they did is the verb;

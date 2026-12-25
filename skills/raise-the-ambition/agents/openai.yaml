@@ -1,0 +1,7 @@
+interface:
+  display_name: "Raise the Ambition"
+  short_description: "Turn merely acceptable work into useful work"
+  default_prompt: "Use $raise-the-ambition to challenge this work and produce the strongest simple result."
+
+policy:
+  allow_implicit_invocation: false
