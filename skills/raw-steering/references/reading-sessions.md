@@ -16,7 +16,7 @@ Checked against the stores on 30 October 2026. Formats change without notice, so
 Sessions T3 drives carry no `origin`, so their transcripts can't show who sent what. An agent's opening brief to a child thread looks like his turn. T3's own database can: `~/.t3/userdata/statev2.sqlite`, table `orchestration_v2_projection_messages`, whose `payload_json` holds `createdBy`, `creationSource` and `text`.
 
 - `createdBy: "user"` with `creationSource` of `web` or `mobile` is what he typed.
-- `createdBy: "agent"` is an agent. `server` rows with `createdBy: "user"` sit in `import:` threads and are copies of older sessions.
+- T3 also stores question replies and approval feedback as `user` messages from `server`. Keep them outside `import:` threads. Ignore automatic `limit-resume:` messages and rows from agents.
 - `josh_words.py t3` reads this table directly, so it works for threads run by any provider and needs no transcript. `--both` adds the agents' messages from the same table, and marks any message T3 didn't record an author for.
 - On an `import:` thread, `josh_words.py t3` reads the original Claude Code session instead, if its transcript is on this machine, and otherwise says that authorship can't be told.
 - `josh_words.py claude` drops a transcript turn when its first 300 characters match an agent's row. Without the database it drops nothing, so agents' briefs print as his.
@@ -28,7 +28,7 @@ Sessions T3 drives carry no `origin`, so their transcripts can't show who sent w
 
 - Typed turns are `event_msg` records with `payload.type: "user_message"`, or `item_completed` with a `UserMessage` item.
 - `session_meta` names the thread. `--project-root` skips threads whose `source` is `exec` or holds `subagent`.
-- Rollouts don't say who sent a message. The script drops `<codex_delegation` wrappers, text opening `Task:` or `[Agent-to-agent message`, and matches against T3's agent rows. These are filters, not proof: Josh could open a message with `Task:`, and an agent's text can pass all of them.
+- Interactive prompts can start with `Task:`. The reader filters that heading only in `exec` runs. It also excludes `<codex_delegation` wrappers, explicit `[Agent-to-agent message` labels and matches against T3's agent rows. A rollout alone cannot prove who typed a message.
 
 ## Grok Bot
 

@@ -17,8 +17,6 @@ SERIALIZED_RECORD_TYPE_PATTERN = re.compile(
 )
 CODEX_DELEGATION_PATTERN = re.compile(r"^\s*<codex_delegation(?:\s|>)")
 T3_STATE = Path.home() / ".t3/userdata/statev2.sqlite"
-# How the codex-subagent skill marks text an agent wrote into a chat.
-AGENT_WRITTEN_OPENINGS = ("Task:", "[Agent-to-agent message")
 
 
 def opening_of(text: str) -> str:
@@ -122,9 +120,10 @@ def extract_thread(codex_home: Path, thread_id: str, required: bool = True) -> d
     for rollout_path in rollout_paths:
         source_bytes = rollout_path.read_bytes()
         found_matching_session_metadata = False
+        is_exec = False
         inside_classified_malformed_record = False
 
-        for line_number, line in enumerate(source_bytes.decode("utf-8").splitlines(), start=1):
+        for line_number, line in enumerate(source_bytes.decode("utf-8").split("\n"), start=1):
             if not line:
                 continue
             try:
@@ -151,6 +150,7 @@ def extract_thread(codex_home: Path, thread_id: str, required: bool = True) -> d
                 if session_payload.get("id") == thread_id:
                     found_matching_session_metadata = True
                 session_source = session_payload.get("source")
+                is_exec = session_source == "exec"
                 if isinstance(session_source, dict) and "subagent" in session_source:
                     if not required:
                         return None
@@ -175,8 +175,10 @@ def extract_thread(codex_home: Path, thread_id: str, required: bool = True) -> d
             timestamp = event.get("timestamp")
             if not isinstance(timestamp, str) or not isinstance(message, str):
                 fail(f"malformed user message in {rollout_path} on line {line_number}")
+            # Background exec briefs use "Task:", but so do ordinary interactive prompts.
             if (CODEX_DELEGATION_PATTERN.match(message) or opening_of(message) in SENT_BY_AGENTS_THROUGH_T3
-                    or message.lstrip().startswith(AGENT_WRITTEN_OPENINGS)):
+                    or message.lstrip().startswith("[Agent-to-agent message")
+                    or (is_exec and message.lstrip().startswith("Task:"))):
                 continue
             user_messages.append((timestamp, message))
 

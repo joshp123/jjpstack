@@ -66,7 +66,6 @@ def claude_transcript_path(session_id_or_path):
 
 
 T3_STATE = os.path.expanduser("~/.t3/userdata/statev2.sqlite")
-T3_SOURCES_JOSH_TYPES_IN = ("web", "mobile")
 T3_THREADS_LISTED = 40
 
 
@@ -158,8 +157,16 @@ def t3_database():
     return sqlite3.connect(f"file:{T3_STATE}?mode=ro", uri=True)
 
 
-def typed_by_josh_in_t3(message):
-    return message.get("createdBy") == "user" and message.get("creationSource") in T3_SOURCES_JOSH_TYPES_IN
+def typed_by_josh_in_t3(message, thread_id):
+    if message.get("createdBy") != "user":
+        return False
+    source = message.get("creationSource")
+    if source in ("web", "mobile"):
+        return True
+    # T3 can store question replies and approval feedback as server messages.
+    # Imported copies and automatic quota resumes aren't evidence of authorship.
+    return (source == "server" and not thread_id.startswith("import:")
+            and not (message.get("id") or "").startswith("limit-resume:"))
 
 
 def list_t3_threads():
@@ -226,7 +233,7 @@ def print_t3_thread(query, whole_conversation):
         if not text:
             continue
         when = local_time(datetime.fromisoformat(created_at.replace("Z", "+00:00")).timestamp())
-        if role == "user" and typed_by_josh_in_t3(message):
+        if role == "user" and typed_by_josh_in_t3(message, thread_id):
             josh_turns += 1
             readable = re.sub(r"\n{3,}", "\n\n", T3_QUOTE_COMMENT.sub(readable_t3_quote_comment, text)).strip()
             print(f"=== Josh, {when}\n{readable}\n")
