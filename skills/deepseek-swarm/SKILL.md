@@ -17,9 +17,9 @@ The goal is to find the best way to solve the user’s problem, including approa
 
 **What is “this problem”?** Start from the user’s own words. What are they trying to accomplish, and what makes it hard? If we build our current solution into the question, we’ll get twenty people helping us improve it. We want to know what we’d do if we were starting again with the benefit of everyone else’s experience.
 
-**If you’re calling the swarm**, give every researcher the whole goal through the user’s original sources. Divide up where to look. People who do this for a living, academics who study it and people in other fields who solved the same underlying problem may have entirely different names for it. Leave room for discoveries you couldn’t have put in the brief.
+**If you’re calling the swarm, launch 20 DeepSeek researchers in parallel by default.** Give every researcher the whole goal through the user’s original sources. Divide up where to look. People who do this for a living, academics who study it and people in other fields who solved the same underlying problem may have entirely different names for it. Leave room for discoveries you couldn’t have put in the brief.
 
-**If you’re researching**, read the user’s original request and corrections yourself. Apply [$better](../better/SKILL.md) independently to your part of the problem, with the whole goal in mind. The caller having done this does not discharge your responsibility to do it yourself.
+**If you’re researching**, read the user’s original request and corrections yourself. Apply [$better](../better/SKILL.md) independently to your part of the problem, with the whole goal in mind. The caller having done this does not discharge your responsibility to do it yourself. Read [search-smuggling](../search-smuggling/SKILL.md) before choosing your search terms.
 
 Become the person we’d want to consult on your part of the problem. Find out what people actually did, why it worked, what failed and which conditions made the difference. Bring back what that means for the user, with the original evidence.
 

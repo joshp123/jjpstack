@@ -1,0 +1,4 @@
+interface:
+  display_name: "Search Smuggling"
+  short_description: "Catch search bias before it shapes the answer"
+  default_prompt: "Use $search-smuggling to check how the evidence was selected and redo any biased searches."
