@@ -21,3 +21,11 @@ Check the first handoff in T3 activity. Did the researcher actually receive the 
 A missed correction, a biased query or an exhausted quota may affect the whole swarm. Send affected researchers the original pointer with `t3_thread_send` and check that the new answer reflects it. Whole-volume scans can hang. Keep local searches scoped to relevant directories and check the last activity on a suspected stall. Cancel a hung worker and reassign uncovered work.
 
 Clean up scratch files. Keep completion counts out of chat. Distinguish shared findings from your own choice and preserve dissent. For an authorised cold review give the reviewer the raw sources, results and work without your interpretation.
+
+## Synthesis and experiments
+
+[Kit’s approach](https://x.com/kitlangton/status/2137251262165111275) uses 50 researchers on hard problems. Keep 20 as the default and expand where there’s fresh ground to cover.
+
+For hard problems, use Gemini 4 Neon at xhigh to synthesise the findings when that model is authorised. Kit also suggests Gemini 4 Carbon. Check T3’s available effort settings first. Neon offers xhigh, while Carbon currently tops out at high. Respect the user’s model choice and the limits in [picking-models](../picking-models/SKILL.md).
+
+Point the model at the original request, every researcher’s thread and the underlying sources. Ask what to try and what result would change the recommendation. The caller owns the experiment and the final decision. If the experiment contradicts the recommendation, feed the measurements back to the same model and revise the conclusion. Stay within the scope the user authorised.

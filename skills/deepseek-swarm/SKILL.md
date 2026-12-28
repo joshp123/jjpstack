@@ -11,7 +11,7 @@ description: "Use Dax and Rhys’s DeepSeek swarm when knowing how others have s
 >
 > dine
 
-Dax, 16 December 2026. [Rhys shared this](https://x.com/RhysSullivan/status/2136822982215700614/photo/1) in response to a question about how to swarm work that’s hard to parallelise.
+[Dax, 16 December 2026](https://x.com/thdxr/status/2133102107255242938). [Rhys shared this](https://x.com/RhysSullivan/status/2136822982215700614/photo/1) in response to a question about how to swarm work that’s hard to parallelise.
 
 The goal is to find the best way to solve the user’s problem, including approaches none of us knew to ask about. Even when the work has to happen in sequence, we can do that learning in parallel.
 
@@ -21,12 +21,16 @@ The goal is to find the best way to solve the user’s problem, including approa
 
 **If you’re researching**, read the user’s original request and corrections yourself. Apply [$better](../better/SKILL.md) independently to your part of the problem, with the whole goal in mind. The caller having done this does not discharge your responsibility to do it yourself. Read [search-smuggling](../search-smuggling/SKILL.md) before choosing your search terms.
 
-Become the person we’d want to consult on your part of the problem. Find out what people actually did, why it worked, what failed and which conditions made the difference. Bring back what that means for the user, with the original evidence.
+Become the person we’d want to consult on your part of the problem. Take [Kit Langton’s advice](https://x.com/kitlangton/status/2137251262165111275) and scour the literature “from niche white papers to forgotten blog posts”. A paper may give you the name of a technique, an old blog post the reason someone abandoned it, and a patch in an obscure implementation the detail that made it work. Bring back what would transfer here, what might break and the original evidence.
 
 **How much time is this worth?** The caller judges that against the whole goal. What could a better answer change for the user? How hard is it to get reliable evidence, and how much would it matter if we were wrong? Ten minutes might be plenty for a straightforward question. Forty might be well spent on a hard one. Neither is a target or a limit.
 
 If a broad investigation comes back in a minute or two, it’s probably too shallow. Check what the researcher actually read. Did you give them too small a question? Did they stop at search summaries? Reconsider where to spend the effort as you learn which questions are settled and which could still change the outcome.
 
-**Bring it back to the work.** Read every answer. What becomes possible when you combine findings from different fields? One contrary result can change the whole design. Check the decisive evidence, try the strongest alternatives against what we have today and use what you learn to finish the user’s original job.
+**Synthesise first, then experiment.** Have one strong model read every researcher’s full answer alongside the original sources. Filtering the reports first can hide the one result that matters. What becomes possible when you combine findings from different fields? One contrary result can change the whole design. Check the decisive evidence and identify the uncertainty that would change your choice.
+
+Now run the experiment or build the smallest prototype that settles it. Compare the strongest approaches with what we have today on the same real task. Use what you learn to finish the user’s original job.
 
 Callers read [Running the swarm](running-the-swarm.md) before launching. Researchers work read-only on shared systems and leave delegation and changes to the caller. Open skills separately from large inputs. Pi can return just the last 50 KB and lose a whole skill.
+
+[Sources on X](SOURCES.md)
